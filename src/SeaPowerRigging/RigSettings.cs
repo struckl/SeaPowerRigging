@@ -66,6 +66,51 @@ public sealed class RigSettings
         }
     }
 
+    /// <summary>
+    /// First start only (no config of this mod before): takes over the values a player set for the same feature in another mod's
+    /// config, read as plain ini (that file is only read). Call it from the mod's bind step, after binding the entries.
+    /// </summary>
+    public void ImportOnce(ConfigFile file, string otherConfig, string fromWhom,
+        params (string section, string key, ConfigEntryBase entry)[] entries)
+    {
+        if (Existed || !System.IO.File.Exists(otherConfig))
+            return;
+        try
+        {
+            Dictionary<string, string> values = ReadIni(otherConfig);
+            int copied = 0;
+            foreach (var (section, key, entry) in entries)
+            {
+                if (!values.TryGetValue(section + "\n" + key, out string value))
+                    continue;
+                entry.SetSerializedValue(value);
+                copied++;
+            }
+            file.Save();
+            log.Info($"First start: {copied} setting(s) taken over from {fromWhom}'s config.");
+        }
+        catch (Exception ex)
+        {
+            log.Warn($"Could not read {fromWhom}'s settings: {ex.Message}");
+        }
+    }
+
+    private static Dictionary<string, string> ReadIni(string path)
+    {
+        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string section = "";
+        foreach (string raw in System.IO.File.ReadAllLines(path))
+        {
+            string line = raw.Trim();
+            if (line.Length == 0 || line.StartsWith("#")) continue;
+            if (line.StartsWith("[") && line.EndsWith("]")) { section = line.Substring(1, line.Length - 2).Trim(); continue; }
+            int eq = line.IndexOf('=');
+            if (eq > 0)
+                values[section + "\n" + line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+        }
+        return values;
+    }
+
     /// <summary>From the host every frame: writes the file once the last change is a moment old.</summary>
     internal void FlushIfDue()
     {

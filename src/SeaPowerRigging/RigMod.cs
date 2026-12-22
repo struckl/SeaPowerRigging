@@ -25,6 +25,8 @@ public sealed class RigMod
         Hooks = new RigHooks(info, Log);
         Mission = new RigMission(this);
         Options = new RigOptions(this);
+        Messages = new RigMessages(Log);
+        Radio = new RigRadio(this);
     }
 
     /// <summary>Every mod's object, in the order the mods started.</summary>
@@ -42,11 +44,27 @@ public sealed class RigMod
 
     public RigOptions Options { get; }
 
+    /// <summary>Messages bottom right, raised and logged the same way.</summary>
+    public RigMessages Messages { get; }
+
+    /// <summary>The link to R.A.T.S. Radio, for mods whose reports Radio Net speaks.</summary>
+    public RigRadio Radio { get; }
+
     /// <summary>The mod's host object, once <see cref="Start"/> made it.</summary>
     public RigHost Host { get; internal set; }
 
     /// <summary>True from the moment the game starts to close: nothing touches Noesis after that.</summary>
     public bool Quitting { get; internal set; }
+
+    /// <summary>
+    /// The mod is loaded but does nothing for now (another mod does its job): says why in the log and in Keel's report and menu
+    /// card, with a Keel that has Keel.StandDown.
+    /// </summary>
+    public void StandDown(string reason)
+    {
+        Log.Warn(reason);
+        KeelLink.StandDown(this, reason);
+    }
 
     public static RigMod Create(RigInfo info)
     {

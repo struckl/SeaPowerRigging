@@ -20,6 +20,7 @@ The part every R.A.T.S. mod shares, as one library: start, settings, hooks, miss
 - Hooks by feature: a missing game method switches one feature off with one log line, not the mod.
 - Mission start and end for every mod, from one patch each.
 - A tab in the game's Options menu, and an entry in the map's Layers menu.
+- Report parts: messages with links, the link to R.A.T.S. Radio Net, the player's units and distances.
 - A mod stays off when it is unticked in the Mod Manager.
 - A notice on the main menu for players who run the mods on a built-in copy and have not subscribed to this item.
 

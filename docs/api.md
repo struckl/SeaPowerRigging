@@ -5,12 +5,16 @@ The public parts only grow: one Rigging update reaches every R.A.T.S. mod of eve
 | Type | What it is |
 |---|---|
 | `RigInfo` | a mod's id, name, version, log source and its DLL, made once in the mod's start |
-| `RigMod` | one mod's object: `Log`, `Settings`, `Hooks`, `Mission`, `Options`, `Host`, `Quitting`; `Create(info)` and `Start<THost>(bind, declare, steps)` |
+| `RigMod` | one mod's object: `Log`, `Settings`, `Hooks`, `Mission`, `Options`, `Messages`, `Radio`, `Host`, `Quitting`; `Create(info)`, `Start<THost>(bind, declare, steps)` and `StandDown(reason)` (log and Keel's report) |
 | `RigLog` | `Info`, `Warn`, `Error`, `Debug` (Debug only with "Verbose log" on) under the mod's log source |
-| `RigSettings` | the mod's config file (`File`, `Existed`, `Verbose`, `Enabled`); `Migrate(counter, steps)` for one-time changes |
+| `RigSettings` | the mod's config file (`File`, `Existed`, `Verbose`, `Enabled`); `Migrate(counter, steps)` for one-time changes; `ImportOnce(file, other cfg, from whom, entries)` takes over another mod's values on the first start |
 | `ChangeCounter` | counts changes of a group of entries, `Of(file, ...)` and `AllBut(file, ...)` |
 | `RigHooks`, `HookFeature`, `HookStage` | the mod's hooks by feature: `Add`, `IsActive`, `Summary`; `HookFeature.Hook` names a game method and a patch |
-| `RigMission` | `Started` and `Ended` events; `Declare(optional)` stands for the two hooks |
+| `RigMission` | `Started` and `Ended` events, `InMission`; `Declare(optional)` stands for the two hooks |
+| `RigMessages` | a message bottom right the game's way, with links: `Raise(tag, unit, about, text)`, `RaiseLogged(...)` |
+| `RigRadio` | the link to R.A.T.S. Radio: `Say(unit, phrase, number)` through Radio Net, `Announce(feature)`, `Runs` (false under Radio 1.x, which stands the mod down), `ImportSettings(file, entries)` from Radio 1.x's config |
+| `RatsBus` | the AppDomain keys R.A.T.S. mods meet at: `AddFeature`, `HasFeature`, `ListenOrderCleared`, `TellOrderCleared` |
+| `PlayerUnits`, `GameDistance`, `OrderText` | game facts reports need: the player's units, `CommandUnit`, `IsAir`, `IsRtb`; km, nm and bearing; an attack order's weapon and target |
 | `RigOptions`, `OptionsBuilder` | a tab in the game's Options menu: `Declare(title, rows)`; header, note, check, choice, slider |
 | `RigHost` | base of the mod's per-frame object: `Tick`, `OnMissionReady`, `OnMissionEnded`, `Teardown`, `StageTwoReady`, `ReportError` |
 | `LayerEntry` | an entry in the map's Layers menu, kept in step with a config entry |

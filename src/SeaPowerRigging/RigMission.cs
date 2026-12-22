@@ -20,6 +20,9 @@ public sealed class RigMission
 
     public event Action Started;
 
+    /// <summary>True from mission start (every unit loaded) until the mission is gone.</summary>
+    public bool InMission { get; private set; }
+
     public event Action Ended;
 
     /// <summary>
@@ -30,9 +33,17 @@ public sealed class RigMission
     public HookFeature Declare(bool optional = false) =>
         mod.Hooks.AddShared(FeatureName, HookStage.Load, optional ? "mission-bound features off" : "mod inactive", optional, GameHooks.Mission);
 
-    internal void RaiseStarted() => Safe(Started, "mission start");
+    internal void RaiseStarted()
+    {
+        InMission = true;
+        Safe(Started, "mission start");
+    }
 
-    internal void RaiseEnded() => Safe(Ended, "mission end");
+    internal void RaiseEnded()
+    {
+        InMission = false;
+        Safe(Ended, "mission end");
+    }
 
     private void Safe(Action handlers, string name)
     {

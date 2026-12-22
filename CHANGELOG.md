@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased - builds that anyone can repeat
+## Unreleased - builds that anyone can repeat; parts for the report mods
+
+- New parts for the eight mods that came out of R.A.T.S. Command Tools (Order Queue, Message Links, Unit Roles, RTB Highlight, Why Not, Contact Reports, Fuel Calls, Rescue Calls)
+  - why: they share this code; one copy here instead of one in each mod
+  - `RigMod.Messages`: messages bottom right with links, raised and logged the same way
+  - `RigMod.Radio`: speaks through R.A.T.S. Radio Net, tells it which features run, stands the mod down under Radio 1.x, takes over Radio 1.x settings once
+  - `RigMod.StandDown(reason)`: a mod that does nothing for now says why in the log and in Keel's report
+  - `RigMission.InMission`, `RigSettings.ImportOnce`, `RatsBus`, `PlayerUnits`, `GameDistance`, `OrderText`
+- Those mods name Rigging 1.1.0: the next release has to be 1.1.0
 
 - `build/Rats.Reproducible.props`: every mod and Rigging build the same bytes from the same source, SDK and game files
   - why: players can rebuild a release and compare its SHA-256 with the published list
