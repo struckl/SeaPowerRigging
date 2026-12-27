@@ -8,6 +8,9 @@
   - `RigMod.Radio`: speaks through R.A.T.S. Radio Net, tells it which features run, stands the mod down under Radio 1.x, takes over Radio 1.x settings once
   - `RigMod.StandDown(reason)`: a mod that does nothing for now says why in the log and in Keel's report
   - `RigMission.InMission`, `RigSettings.ImportOnce`, `RatsBus`, `PlayerUnits`, `GameDistance`, `OrderText`
+- `MenuBox` and `WorkshopItem`: a mod's own message on the main menu, and getting a Workshop item from it with one click
+  - why: Radio Net tells its players about its new voice item the way Rigging tells about itself; one copy for both
+  - two R.A.T.S. mods never put their messages on top of each other; when Steam is offline, the message says so at once
 - Those mods name Rigging 1.1.0: the next release has to be 1.1.0
 
 - `Test-RatsCompat` takes further folders with DLLs a mod uses (`-Also`)

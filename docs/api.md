@@ -16,6 +16,7 @@ The public parts only grow: one Rigging update reaches every R.A.T.S. mod of eve
 | `RatsBus` | the AppDomain keys R.A.T.S. mods meet at: `AddFeature`, `HasFeature`, `ListenOrderCleared`, `TellOrderCleared` |
 | `PlayerUnits`, `GameDistance`, `OrderText` | game facts reports need: the player's units, `CommandUnit`, `IsAir`, `IsRtb`; km, nm and bearing; an attack order's weapon and target |
 | `RigOptions`, `OptionsBuilder` | a tab in the game's Options menu: `Declare(title, rows)`; header, note, check, choice, slider |
+| `Notice.MenuBox`, `Notice.WorkshopItem` | a game message box on the main menu under the mod's name, one at a time over all mods; `WorkshopItem.Get` subscribes, waits for the download with the progress in the box and switches the item on |
 | `RigHost` | base of the mod's per-frame object: `Tick`, `OnMissionReady`, `OnMissionEnded`, `Teardown`, `StageTwoReady`, `ReportError` |
 | `LayerEntry` | an entry in the map's Layers menu, kept in step with a config entry |
 | `GameReflection`, `GameBuild` | facts about the game: `IsDark(palette)`, `NoesisUp()` |
