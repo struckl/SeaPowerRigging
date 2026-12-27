@@ -10,6 +10,8 @@
   - `RigMission.InMission`, `RigSettings.ImportOnce`, `RatsBus`, `PlayerUnits`, `GameDistance`, `OrderText`
 - Those mods name Rigging 1.1.0: the next release has to be 1.1.0
 
+- `Test-RatsCompat` takes further folders with DLLs a mod uses (`-Also`)
+  - why: Radio Net calls Keel Audio, and its package stopped at types the check did not know
 - `build/Rats.Reproducible.props`: every mod and Rigging build the same bytes from the same source, SDK and game files
   - why: players can rebuild a release and compare its SHA-256 with the published list
 - `global.json` pins the .NET SDK (8.0.423)

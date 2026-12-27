@@ -51,20 +51,22 @@ function Build-RatsMod {
 function Test-RatsCompat {
     # Each DLL against the game's assemblies (the workspace's tools\compat-check): nothing missing, every type loadable
     # (--classload: Unity's ECS start-up loads every type of every loaded assembly) and every member of Rigging it uses there
-    # (--also: the folder holding SeaPowerRigging.dll).
+    # (--also: the folder holding SeaPowerRigging.dll). -Also names further folders with DLLs the mod uses, e.g. Keel Audio's.
     param(
         [Parameter(Mandatory)][string]$Workspace,
         [Parameter(Mandatory)][string]$Dist,
         [Parameter(Mandatory)][string]$RootNamespace,
         [Parameter(Mandatory)][string]$ManagedDir,
-        [string]$RiggingDir
+        [string]$RiggingDir,
+        [string[]]$Also = @()
     )
     $tool = Join-Path $Workspace 'tools\compat-check'
     if (-not (Test-Path $tool)) { throw "tools\compat-check not found in $Workspace - the DLL cannot be checked against the game." }
     $rigging = Split-Path -Parent (Get-RatsRiggingDll -Workspace $Workspace -RiggingDir $RiggingDir)
+    $alsoArgs = @(@($rigging) + $Also | ForEach-Object { '--also', $_ })
     dotnet build $tool -c Release -v q | Out-Null
     foreach ($dll in Get-ChildItem $Dist -Filter "$RootNamespace*.dll") {
-        dotnet run --project $tool -c Release --no-build -- $dll.FullName --against $ManagedDir --also $rigging --classload --quiet
+        dotnet run --project $tool -c Release --no-build -- $dll.FullName --against $ManagedDir @alsoArgs --classload --quiet
         if ($LASTEXITCODE -ne 0) { throw "$($dll.Name) references things the game or Rigging does not have." }
     }
 }
