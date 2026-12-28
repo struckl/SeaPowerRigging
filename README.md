@@ -5,7 +5,7 @@ The part every R.A.T.S. mod shares, as one library: start, settings, hooks, miss
 | | |
 | --- | --- |
 | Questions | [R.A.T.S. Discord](https://discord.gg/CzuHd4f8Yf): help, bug reports, ideas; the first place to ask |
-| Version | `1.0.1` |
+| Version | `1.1.1` |
 | Game | Sea Power 0.9.3 (build 261116), the current main version |
 | Needs | Keel, the mod loader |
 | Get it | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3843688859) |

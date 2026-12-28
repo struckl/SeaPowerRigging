@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2026-12-28 - messages one after the other, sliders
 
 ### For players
 
@@ -18,7 +18,7 @@
   - `RigMod.Radio`: speaks through R.A.T.S. Radio Net, tells it which features run, stands the mod down under Radio 1.x, takes over Radio 1.x settings once
   - `RigMod.StandDown(reason)`: a mod that does nothing for now says why in the log and in Keel's report
   - `RigMission.InMission`, `RigSettings.ImportOnce`, `RatsBus`, `PlayerUnits`, `GameDistance`, `OrderText`
-- Radio Net and those mods name Rigging 1.1.0: the next release has to be 1.1.0
+- 1.1.0 was never an item of its own: it came inside Radio Net 2.0.0, without the fix for two messages at once
 - `Test-RatsCompat` takes further folders with DLLs a mod uses (`-Also`)
   - why: Radio Net calls Keel Audio, and its package stopped at types the check did not know
 - `build/Rats.Reproducible.props`: every mod and Rigging build the same bytes from the same source, SDK and game files
