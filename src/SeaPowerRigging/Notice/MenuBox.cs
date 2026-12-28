@@ -19,6 +19,12 @@ public sealed class MenuBox
     // The mod whose notice is on, so two mods never put their boxes on top of each other.
     private static MenuBox holder;
 
+    // Whose turn it is while no box is on. Two mods that wait for the same quiet menu would both be told yes in one frame and open
+    // together, so the first to ask keeps the turn until it opens or has not asked for some frames.
+    private static MenuBox next;
+    private static int askedFrame;
+    private const int TurnFrames = 30;
+
     private readonly string header;
     private readonly RigLog log;
     private object box;
@@ -30,8 +36,18 @@ public sealed class MenuBox
         this.log = log;
     }
 
-    /// <summary>The main menu is up and no other R.A.T.S. mod has a notice on.</summary>
-    public bool CanOpen => (holder == null || holder == this || !holder.IsOpen) && OnMainMenu();
+    /// <summary>The main menu is up, no other R.A.T.S. mod has a notice on, and none asked before this one.</summary>
+    public bool CanOpen => (holder == null || holder == this || !holder.IsOpen) && OnMainMenu() && TakeTurn();
+
+    private bool TakeTurn()
+    {
+        int frame = UnityEngine.Time.frameCount;
+        if (next != null && next != this && frame - askedFrame <= TurnFrames)
+            return false;
+        next = this;
+        askedFrame = frame;
+        return true;
+    }
 
     /// <summary>The box is on. It can also be gone without a click on a button: through the X of the game's window.</summary>
     public bool IsOpen
@@ -91,6 +107,8 @@ public sealed class MenuBox
         WindowHostCommands.OpenWindowCommand.Execute(b, (Noesis.UIElement)context);
         box = b;
         holder = this;
+        if (next == this)
+            next = null;
     }
 
     public void SetText(string message) => Change("Message", message);
