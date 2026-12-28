@@ -202,10 +202,11 @@ public sealed class OptionsBuilder
     public void Slider(string label, string tip, ConfigEntry<float> entry, float min, float max, float step, Func<float, string> format)
     {
         Noesis.Grid row = Row(label, tip);
+        // No MinWidth: the column is about 178 wide, and a wider slider loses its right end, the handle at full with it.
         var slider = new Noesis.Slider
         {
             Minimum = min, Maximum = max, TickFrequency = step, IsSnapToTickEnabled = true,
-            Value = Math.Max(min, Math.Min(max, entry.Value)), MinWidth = 200,
+            Value = Math.Max(min, Math.Min(max, entry.Value)),
         };
         Noesis.Grid.SetColumn(slider, 1);
         var value = new Noesis.TextBlock

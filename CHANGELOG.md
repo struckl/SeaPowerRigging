@@ -6,6 +6,7 @@
 
 - **Two messages of R.A.T.S. mods on the main menu never cover each other**: the next one comes when you close the first
 - **Get Rigging says at once when Steam is offline**: before, it waited for a download that could not come
+- **Sliders on a mod's Options tab show their handle at full**: the slider was wider than its place, so its right end was cut off
 
 ### Under the hood
 
